@@ -1,0 +1,186 @@
+---
+import FeatureItem from "./FeatureItem.astro";
+import PriceSection from "./PriceSection.astro";
+
+const features: { text: string; price: string; icon: string }[] = [
+  { text: "الدورة التأسيسية للانجليش", price: "٢٤٠٠", icon: "check" },
+  {
+    text: "اكسز رهيبة للانجليز في ٣ جلسات خاصة مع معلمين أجانب",
+    price: "٨٥٠",
+    icon: "check",
+  },
+  { text: "الحقيبة الورقية للتثبيت والتذكر", price: "٨٠٠", icon: "check" },
+  {
+    text: "خدمة المتابعة الأسبوعية للانجاز",
+    price: "١٢٠٠",
+    icon: "check",
+  },
+  {
+    text: "مارس مع الذكاء الاصطناعي شكسبير",
+    price: "١٢٠٠",
+    icon: "check",
+  },
+  {
+    text: "نسخة حصرية من كتابي الجديد دليل الطموح",
+    price: "٤٩",
+    icon: "gift",
+  },
+];
+---
+
+<section
+  dir="rtl"
+  class="w-full pt-14 px-4 md:px-10 lg:px-20 bg-[#2e8983] rounded-3xl"
+>
+  <!-- Heading -->
+  <h2
+    class="text-center text-white font-bold text-3xl md:text-4xl lg:text-5xl mb-10 leading-snug"
+  >
+    عرض الدفعة العاشرة لـ ٢٠٢٥
+  </h2>
+
+  <!-- Pricing Card -->
+  <div
+    class="bg-white rounded-3xl p-6 md:p-8 mb-8 grid grid-cols-1 md:grid-cols-2 gap-8"
+  >
+    <!-- Features List -->
+    <div
+      class="order-2 md:order-1 border border-solid border-gray-300 rounded-2xl p-8"
+    >
+      <h3 class="text-xl md:text-3xl font-bold text-gray-900 mb-8 text-right">
+        ايش اللي حتاخذه؟
+      </h3>
+      <ul class="">
+        {
+          features.map((f, i) => (
+            <>
+              <FeatureItem text={f.text} icon={f.icon} price={f.price} />
+              {i < features.length - 1 && (
+                <div class="w-full my-3 flex h-[0.5px] bg-gray-300" />
+              )}
+            </>
+          ))
+        }
+      </ul>
+    </div>
+
+    <!-- Price & CTA -->
+    <PriceSection />
+  </div>
+
+  <!-- Bottom 3 sections as separate colored cards -->
+  <div
+    class="flex flex-col gap-0 -mx-4 md:-mx-10 lg:-mx-20 overflow-hidden rounded-b-3xl relative"
+  >
+    <!-- Guarantee Section -->
+    <div
+      class="text-center py-10 px-6 bg-linear-to-b from-[#2e8983] to-[#3f8c78] rounded-b-2xl"
+    >
+      <!-- Shield Icon Blob -->
+      <div
+        class="w-8 h-8 text-white rounded-2xl flex items-center justify-center mx-auto mb-4"
+      >
+        <svg
+          width="100%"
+          height="100%"
+          viewBox="0 0 24 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M2.49954 9H21.4995M9.99954 3L7.99954 9L11.9995 20.5L15.9995 9L13.9995 3M12.6141 20.2625L21.5727 9.51215C21.7246 9.32995 21.8005 9.23885 21.8295 9.13717C21.8551 9.04751 21.8551 8.95249 21.8295 8.86283C21.8005 8.76114 21.7246 8.67005 21.5727 8.48785L17.2394 3.28785C17.1512 3.18204 17.1072 3.12914 17.0531 3.09111C17.0052 3.05741 16.9518 3.03238 16.8953 3.01717C16.8314 3 16.7626 3 16.6248 3H7.37424C7.2365 3 7.16764 3 7.10382 3.01717C7.04728 3.03238 6.99385 3.05741 6.94596 3.09111C6.89192 3.12914 6.84783 3.18204 6.75966 3.28785L2.42633 8.48785C2.2745 8.67004 2.19858 8.76114 2.16957 8.86283C2.144 8.95249 2.144 9.04751 2.16957 9.13716C2.19858 9.23885 2.2745 9.32995 2.42633 9.51215L11.385 20.2625C11.596 20.5158 11.7015 20.6424 11.8279 20.6886C11.9387 20.7291 12.0603 20.7291 12.1712 20.6886C12.2975 20.6424 12.4031 20.5158 12.6141 20.2625Z"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"></path>
+        </svg>
+      </div>
+      <h3 class="text-white font-bold text-3xl md:text-4xl mb-4">وعدي لك</h3>
+      <p class="text-white/80 text-sm md:text-base leading-loose mx-auto">
+        الدورة هذي تقدم لك نتائج حقيقية! وعشان كذا وعدي لك "لاحظ فرق واضح في
+        مستواك في ٣٠ يوم، وإلا تقدر تسترجع مبلغك بالكامل
+      </p>
+    </div>
+
+    <!-- Quick Info Section -->
+    <div
+      class="text-center py-10 px-6 bg-linear-to-b from-[#2f826c] to-[#378669]"
+    >
+      <h3 class="text-white font-bold text-3xl md:text-4xl mb-4">
+        ومعلومة سريعة
+      </h3>
+      <p
+        class="text-white/80 text-sm md:text-base leading-loose max-w-2xl mx-auto"
+      >
+        ٩٠.٨٪ من مشتركين الدورة التأسيسية للانجليش لاحظوا نتائج حقيقية بأقل من
+        ٣٠ يوم
+      </p>
+    </div>
+
+    <!-- Can't Afford Section -->
+    <div
+      class="text-center py-10 px-6 bg-linear-to-b from-[#277c5c] to-[#3a8658]"
+    >
+      <h3 class="text-white font-bold text-3xl md:text-4xl mb-3">
+        ما تقدر على المبلغ
+      </h3>
+      <p class="text-white/80 text-sm md:text-base mb-6">
+        جهزت لك مصادر قوية في خدمتك بدون مقابل
+      </p>
+
+      <!-- Buttons -->
+      <div class="flex flex-col sm:flex-row justify-center gap-2">
+        <a
+          href="#"
+          class="flex items-center justify-center gap-3 px-6 py-3 rounded-lg border-2 border-white/40 text-white font-semibold text-sm hover:bg-white/10 transition-colors"
+        >
+          <!-- Graduation icon blob -->
+          <div
+            class="w-4 h-4 rounded-lg flex items-center justify-center shrink-0"
+          >
+            <svg
+              width="100%"
+              height="100%"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M6 20.0872H8.61029C8.95063 20.0872 9.28888 20.1277 9.61881 20.2087L12.3769 20.8789C12.9753 21.0247 13.5988 21.0389 14.2035 20.9214L17.253 20.3281C18.0585 20.1712 18.7996 19.7855 19.3803 19.2205L21.5379 17.1217C22.154 16.5234 22.154 15.5524 21.5379 14.9531C20.9832 14.4135 20.1047 14.3527 19.4771 14.8103L16.9626 16.6449C16.6025 16.9081 16.1643 17.0498 15.7137 17.0498H13.2855L14.8311 17.0498C15.7022 17.0498 16.4079 16.3633 16.4079 15.5159V15.2092C16.4079 14.5055 15.9156 13.892 15.2141 13.7219L12.8286 13.1418C12.4404 13.0476 12.0428 13 11.6431 13C10.6783 13 8.93189 13.7988 8.93189 13.7988L6 15.0249M2 14.6L2 20.4C2 20.9601 2 21.2401 2.10899 21.454C2.20487 21.6422 2.35785 21.7951 2.54601 21.891C2.75992 22 3.03995 22 3.6 22H4.4C4.96005 22 5.24008 22 5.45399 21.891C5.64215 21.7952 5.79513 21.6422 5.89101 21.454C6 21.2401 6 20.9601 6 20.4V14.6C6 14.04 6 13.7599 5.89101 13.546C5.79513 13.3579 5.64215 13.2049 5.45399 13.109C5.24008 13 4.96005 13 4.4 13H3.6C3.03995 13 2.75992 13 2.54601 13.109C2.35785 13.2049 2.20487 13.3579 2.10899 13.546C2 13.7599 2 14.04 2 14.6ZM17.1914 3.59227C16.5946 2.34341 15.2186 1.6818 13.8804 2.32039C12.5423 2.95898 11.9722 4.4734 12.5325 5.80284C12.8787 6.62448 13.8707 8.22002 14.5781 9.31905C14.8394 9.72513 14.9701 9.92817 15.161 10.0469C15.3247 10.1488 15.5297 10.2037 15.7224 10.1974C15.9471 10.1899 16.1618 10.0794 16.5911 9.85845C17.7532 9.26033 19.4101 8.37457 20.1208 7.83614C21.2707 6.96494 21.5556 5.36359 20.6947 4.14626C19.8337 2.92892 18.3327 2.80914 17.1914 3.59227Z"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"></path>
+            </svg>
+          </div>
+          منحة دورة المحادثة الاحترافية
+        </a>
+        <a
+          href="#"
+          class="flex items-center justify-center gap-3 px-6 py-3 rounded-lg border-2 border-white/40 text-white font-semibold text-sm hover:bg-white/10 transition-colors"
+        >
+          <!-- Trophy icon blob -->
+          <div
+            class="w-4 h-4 rounded-lg flex items-center justify-center shrink-0"
+          >
+            <svg
+              width="100%"
+              height="100%"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M12 15C8.68629 15 6 12.3137 6 9V3.44444C6 3.0306 6 2.82367 6.06031 2.65798C6.16141 2.38021 6.38021 2.16141 6.65798 2.06031C6.82367 2 7.0306 2 7.44444 2H16.5556C16.9694 2 17.1763 2 17.342 2.06031C17.6198 2.16141 17.8386 2.38021 17.9397 2.65798C18 2.82367 18 3.0306 18 3.44444V9C18 12.3137 15.3137 15 12 15ZM12 15V18M18 4H20.5C20.9659 4 21.1989 4 21.3827 4.07612C21.6277 4.17761 21.8224 4.37229 21.9239 4.61732C22 4.80109 22 5.03406 22 5.5V6C22 6.92997 22 7.39496 21.8978 7.77646C21.6204 8.81173 20.8117 9.62038 19.7765 9.89778C19.395 10 18.93 10 18 10M6 4H3.5C3.03406 4 2.80109 4 2.61732 4.07612C2.37229 4.17761 2.17761 4.37229 2.07612 4.61732C2 4.80109 2 5.03406 2 5.5V6C2 6.92997 2 7.39496 2.10222 7.77646C2.37962 8.81173 3.18827 9.62038 4.22354 9.89778C4.60504 10 5.07003 10 6 10M7.44444 22H16.5556C16.801 22 17 21.801 17 21.5556C17 19.5919 15.4081 18 13.4444 18H10.5556C8.59188 18 7 19.5919 7 21.5556C7 21.801 7.19898 22 7.44444 22Z"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"></path>
+            </svg>
+          </div>
+          تحدي دليلك للانجليزي
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,35 @@
+---
+type props = {
+  days: number;
+  hours: number;
+  minutes: number;
+  seconds: number;
+};
+
+const { days, hours, minutes, seconds } = Astro.props;
+
+const units = [
+  { value: days, label: "Days" },
+  { value: hours, label: "Hours" },
+  { value: minutes, label: "Minutes" },
+  { value: seconds, label: "Seconds" },
+];
+---
+
+<div
+  class="text-[#08756d] text-[clamp(12px,2.5vw,23px)] flex flex-row-reverse items-center gap-[clamp(12px,3vw,45px)]"
+>
+  {
+    units.map(({ value, label }, i) => (
+      <>
+        <div class="flex flex-col items-center justify-center">
+          <p class="text-[clamp(28px,6vw,55px)] font-bold">{value}</p>
+          <p>{label}</p>
+        </div>
+        {i < units.length - 1 && (
+          <div class="w-px h-[clamp(20px,4vw,50px)] bg-[#08756d] opacity-40" />
+        )}
+      </>
+    ))
+  }
+</div>

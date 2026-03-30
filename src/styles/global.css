@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+  }
+}
+
+@theme inline {
+  --font-ibm-plex-sans-arabic: var(--font-ibm-plex-sans-arabic);
+}

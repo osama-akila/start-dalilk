@@ -1,0 +1,43 @@
+---
+import { Image } from "astro:assets";
+import ReasonBox from "./ReasonBox.astro";
+
+const reasons = [
+  "مو قادر تستمر.. وتحس انه الموضوع اكبر مما تتوقعه وحياخذ شهور وسنوات الين ما تتطور",
+  "جربت طرق كثيرة من الطرق التقليدية وما لقيت اي تطور في مستواك..",
+  "ما تدري تبدأ من فين؟ عندك ٥٠ الف مصدر متشتت بینہم وكل واحد بينصح بشيء جديد..",
+];
+---
+
+<section
+  class="w-full bg-[#deedec] rounded-3xl lg:mt-25 md:mt-18 sm:mt-12 mt-8 lg:p-15 sm:p-10 p-5"
+>
+  <div
+    class="flex lg:flex-row sm:flex-row-reverse flex-col gap-10 justify-between max-md:items-center"
+  >
+    <Image
+      src="/newspaper-man.png"
+      alt="man sitting on the bench and reading a newpaper"
+      width={360}
+      height={225}
+      format="webp"
+      class="md:w-60 sm:w-80 object-contain"
+    />
+    <div class="flex flex-col lg:py-13 md:py-10 justify-between gap-5">
+      <h1 class="lg:text-5xl sm:text-5xl text-3xl font-bold max-sm:text-center">
+        المشكلة مع الانجليزي
+      </h1>
+      <p class="text-xl max-sm:text-center">
+        ليش تعلم الانجليزي تحسه تحدي؟ تحس الموضوع ثقيل وياخذ مجهود اكثر واطول
+        بسبب مشاكل كثيرة منها
+      </p>
+    </div>
+  </div>
+
+  <div
+    class="grid lg:grid-cols-3 max-lg:grid-rows-3 w-full gap-5 mt-10"
+    dir="rtl"
+  >
+    {reasons.map((r, i) => <ReasonBox text={r} number={i + 1} />)}
+  </div>
+</section>

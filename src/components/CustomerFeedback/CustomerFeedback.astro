@@ -1,0 +1,173 @@
+---
+import CarouselControls from "../shared/CarouselControls.astro";
+import TestimonialCard from "./TestimonialCard.astro";
+
+const testimonials = [
+  {
+    name: "معاذ المزمومي",
+    course: "تأسيسي",
+    quote:
+      "معاذ اللغة كانت عائق ليه في تخصصه وقدر بالدورة يتطور ويمارس كل المهارات بسهولة",
+    description:
+      "عندي خيارين كان يا اني اسحب من الجامعة واطلع يا اني اتعلم انجليزي عشان اعرف اذاكر واعرف اتعلم...انا الصراحة احس اني مرة فاهم دحين... صرت اخد واعطي مع الناس حق لما اروح مثلا مطعم مع اهلي انا أطلب الاكل",
+  },
+  {
+    name: "معاذ المزمومي",
+    course: "تأسيسي",
+    quote:
+      "معاذ اللغة كانت عائق ليه في تخصصه وقدر بالدورة يتطور ويمارس كل المهارات بسهولة",
+    description:
+      "عندي خيارين كان يا اني اسحب من الجامعة واطلع يا اني اتعلم انجليزي عشان اعرف اذاكر واعرف اتعلم...انا الصراحة احس اني مرة فاهم دحين... صرت اخد واعطي مع الناس حق لما اروح مثلا مطعم مع اهلي انا أطلب الاكل",
+  },
+  {
+    name: "عبدالرحمن عطا",
+    course: "تأسيسي",
+    quote:
+      "من المستوى صفر في كل المهارات اتطور عبدالرحمن الين اختبر PTE وحقق الدرجة اللي يبغاها",
+    description:
+      "الاستماع صراحة ما كنت افهم شيء بس كذا كلام غير مفهوم مرة ميح، مرة ما اعرف شيء، ولا شيء حرفيا... بعد ما خلصت الدورة جربت نفسي في الاستماع الله لك الحمد.. يعني اغلب الكلمات عارفها هذي فاهمها الان، اقول لك بصراحة انا فاهم ٩٥ بالمية تقريبا من كل البودكاست",
+  },
+  {
+    name: "خلود النعيمي",
+    course: "تأسيسي",
+    quote:
+      "خلود بعد ما انسحبت من الجامعة بسبب الانجليزي قدرت بالدورة تتأسس وتنتطور في كل المهارات الين وصلت للمستوى b1",
+    description:
+      "ما عندي اي اساس بالانجليزي فكان هذا الشيء مرة عائق كبير بالنسبة لي... الحمدلله لاحظت التطور بالذات في التحدث هو اكثر شيء اتطور، يعني لما اكون في المكان وتكون كلهم اجانب اسهل معاهم عادي واتبادل الحديث... عديت الدورة وتخرجت منها بمستوى B1 يعني اعلى من المستوى اللي قاله استاذ عبدالرحمن حجازي",
+  },
+  {
+    name: "فهد العتيبي",
+    course: "تأسيسي",
+    quote:
+      "فهد كان يعاني من الخوف والتردد في التحدث وبعد الدورة صار يتكلم بثقة مع الناس بالانجليزي",
+    description:
+      "كنت ادخل في اي موقف انجليزي وتروح الكلمات من بالي، ما اقدر اكمل جملة... الدورة غيرت طريقة تفكيري، الحين صرت ما اخاف اتكلم وحتى لو غلطت ما يهمني، المهم اني اوصل الفكرة",
+  },
+];
+---
+
+<section class="w-full bg-[#121717] py-11 rounded-3xl" dir="rtl">
+  <!-- Heading -->
+  <div class="lg:px-16 md:px-12 px-6 mb-10 text-center">
+    <h2
+      class="text-white lg:text-[40px] md:text-4xl text-3xl font-bold leading-snug mb-4 sm:text-right"
+    >
+      وانا هنا مو عشان اقدم لك دورة .. انا هنا عشان
+      <span class="text-amber-400">تكون جمل صحيحة بدون اخطاء..</span>
+      <br />
+      واصحابك راح يلاحظو الفرق في مستواك في اول ٣٠ يوم
+    </h2>
+    <p class="text-gray-400 text-lg mt-4 sm:text-right">
+      ودا مو بس كلامي .. هذي تجارب مجربين يوصلي ..
+    </p>
+  </div>
+
+  <!-- Slider wrapper -->
+  <div class="relative overflow-hidden">
+    <!-- Track -->
+    <div
+      id="feedback-track"
+      class="grid gap-5 px-4 will-change-transform grid-flow-col auto-cols-[18rem] grid-rows-[auto_auto_1fr]"
+      style="transition: transform 0.45s cubic-bezier(0.4,0,0.2,1);"
+    >
+      {
+        testimonials.map((t) => (
+          <TestimonialCard
+            name={t.name}
+            course={t.course}
+            quote={t.quote}
+            description={t.description}
+          />
+        ))
+      }
+    </div>
+
+    <div class="px-5">
+      <CarouselControls
+        id="feedback"
+        numberOfItems={testimonials.length}
+        buttonBg="bg-[#2a3535]"
+        buttonHover="hover:bg-amber-400 hover:text-black"
+        activeDot="bg-amber-400"
+        inactiveDot="bg-[#2a3535]"
+      />
+    </div>
+  </div>
+</section>
+
+<script>
+  const track = document.getElementById("feedback-track") as HTMLElement;
+  const dotsContainer = document.getElementById("feedback-dots") as HTMLElement;
+  const prevBtn = document.getElementById("feedback-prev") as HTMLButtonElement;
+  const nextBtn = document.getElementById("feedback-next") as HTMLButtonElement;
+  const cards = document.querySelectorAll<HTMLElement>(".feedback-card");
+
+  let current = 0;
+  const gap = 20; // gap-5 = 20px
+
+  function getStepWidth(): number {
+    if (!cards[0]) return 0;
+    return cards[0].offsetWidth + gap;
+  }
+
+  function getVisibleCount(): number {
+    const stepWidth = getStepWidth();
+    if (!stepWidth) return 1;
+    const containerWidth = (track.parentElement as HTMLElement).offsetWidth;
+    return Math.max(1, Math.floor((containerWidth + gap) / stepWidth));
+  }
+
+  function maxIndex(): number {
+    return Math.max(0, cards.length - getVisibleCount());
+  }
+
+  function updateDots() {
+    const total = maxIndex() + 1;
+    const allDots = dotsContainer.querySelectorAll<HTMLButtonElement>(".dot");
+    allDots.forEach((d, i) => {
+      d.style.display = i < total ? "" : "none";
+    });
+  }
+
+  function getMaxTranslation(): number {
+    if (!cards[0]) return 0;
+    const containerWidth = (track.parentElement as HTMLElement).offsetWidth;
+    const style = window.getComputedStyle(track);
+    const trackPadding =
+      parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
+    const totalWidth =
+      cards.length * cards[0].offsetWidth +
+      (cards.length - 1) * gap +
+      trackPadding;
+    return Math.max(0, totalWidth - containerWidth);
+  }
+
+  function goTo(index: number) {
+    current = Math.max(0, Math.min(index, maxIndex()));
+    const translation = Math.min(current * getStepWidth(), getMaxTranslation());
+    track.style.transform = `translateX(${translation}px)`;
+    const allDots = dotsContainer.querySelectorAll<HTMLButtonElement>(".dot");
+    allDots.forEach((d, i) => {
+      const active = i === current;
+      d.classList.toggle("bg-amber-400", active);
+      d.classList.toggle("bg-[#2a3535]", !active);
+    });
+  }
+
+  prevBtn.addEventListener("click", () => goTo(current - 1));
+  nextBtn.addEventListener("click", () => goTo(current + 1));
+
+  dotsContainer
+    .querySelectorAll<HTMLButtonElement>(".dot")
+    .forEach((d) =>
+      d.addEventListener("click", () => goTo(Number(d.dataset.dot))),
+    );
+
+  window.addEventListener("resize", () => {
+    updateDots();
+    goTo(current);
+  });
+
+  updateDots();
+  goTo(0);
+</script>

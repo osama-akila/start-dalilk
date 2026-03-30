@@ -1,0 +1,64 @@
+---
+import JoinWaitingListButton from "../shared/JoinWaitingListButton.astro";
+import AccordionItem from "./AccordionItem.astro";
+
+const features = [
+  {
+    title: "ممارسة الكلمات الاساسية اللي تتكرر باللغة",
+    content:
+      "مهو مطلوب منك تحفظ كل الكلمات اللي في قواميس اللغة تطور لغتك، انا حفظت قاموس كامل ونسيت معظم الكلمات اللي حفظتها. انت تحتاج بس تحفظ الكلمات الاساسية اللي المفروض تكون عارفها في الانجلش عشان تقدر تفهم وتكون جمل صحيحة.",
+    open: true,
+  },
+  {
+    title: "ممارسة القواعد الاساسية: لا تخاف ما احتحفظ ٥٠ ألف قاعدة!",
+    content:
+      "القواعد اللي تحتاجها في حياتك اليومية هي بس كم قاعدة اساسية. ما تحتاج تحفظ كل استثناء وكل تفصيل.. المهم تفهم الهيكل الاساسي للجملة وكيف تبني افكارك بشكل صحيح، وبعدين اللغة تتطور لوحدها مع الممارسة.",
+    open: false,
+  },
+  {
+    title: "الممارسة التدريجية: دا السر اللي حيساعدك تتقن مهارات اللغة",
+    content:
+      "الفرق الاساسي بين الناس اللي تطورت لغتهم واللي ما تطورت هو الممارسة التدريجية. تبدأ بسيط وكل يوم تزيد شوي شوي.. هذي الطريقة تخلي دماغك يتعود على اللغة بشكل طبيعي وما تحس بثقل او ضغط.",
+    open: false,
+  },
+];
+---
+
+<section
+  class="w-full lg:my-25 md:my-18 sm:my-12 my-8 lg:px-16 md:px-12 px-4"
+  dir="rtl"
+>
+  <div class="flex lg:flex-row flex-col gap-10 items-start">
+    <!-- Text + CTA – left side in RTL -->
+    <div class="flex flex-col gap-6 lg:w-1/2 w-full lg:pt-2">
+      <h2 class="lg:text-5xl md:text-4xl text-3xl font-bold leading-snug">
+        وانت كمان تقدر!
+      </h2>
+      <p class="text-base leading-loose text-gray-800">
+        تبدأ وتأسس نفسك في الانجلش وتحقق هدفه.. احتبدأ معايا من الصفر حرفيا وانت
+        عارف تتكلم وتكتب جمل بسيطة صح. ومهما كانت الصعوبات اللي تواجهك وتحس انها
+        كانت السبب اللي يمنعك توصل لهدفك.. صدقني هي كلها عوائق وهمية وحلها في سر
+        بسيط "معادلة التأسيس" اللي هم ممارسة الكلمات الاساسية، ممارسة القواعد
+        الاساسية والممارسة التدريجية.
+      </p>
+      <div dir="ltr">
+        <JoinWaitingListButton
+          className="border-0 text-white bg-[#08756d] w-auto ml-auto gap-2"
+        />
+      </div>
+    </div>
+
+    <!-- Accordion – right side in RTL -->
+    <div class="flex flex-col gap-3 lg:w-1/2 w-full">
+      {
+        features.map((feature) => (
+          <AccordionItem
+            title={feature.title}
+            content={feature.content}
+            open={feature.open}
+          />
+        ))
+      }
+    </div>
+  </div>
+</section>

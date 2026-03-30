@@ -1,0 +1,175 @@
+---
+import CarouselControls from "../shared/CarouselControls.astro";
+import TestimonialCard2 from "./TestimonialCard2.astro";
+
+const testimonials = [
+  {
+    type: "text" as const,
+    name: "نواف العتيبي",
+    role: "مهندس",
+    text: "ما توقعت إن الورشة تكون بهالمستوى. المدرب فاهم محتاجات المتعلم العربي وعارف يوصل المعلومة بطريقة بسيطة ومركزة. كل جلسة فيها تطبيق فعلي وتدريبات على النطق والكلام. طلعت من الورشة وعندي أدوات حقيقية أقدر أطبقها وأشارك فيها مع الآخرين بثقة.",
+  },
+  {
+    type: "video" as const,
+    name: "كريم قريشي",
+    role: "محلل نظم",
+    quote: "الورشة غيّرت طريقة تفكيري في تعلم اللغة تماماً",
+    description:
+      "قبل الورشة كنت أحفظ قواعد بدون ما أفهم كيف أستخدمها. دحين صرت أفكر بالإنجليزي وأكوّن جمل بشكل طبيعي. الفرق واضح في شغلي وتعاملي مع العملاء الأجانب.",
+    blobColor: "#4d803b",
+  },
+  {
+    type: "text" as const,
+    name: "بلال ناصر",
+    role: "ممرض",
+    text: "الورشة فاقت توقعاتي: المحتوى منظّم بخطوات واضحة من الأساسيات إلى المحادثة، مع تمارين نطق واقعية وتصحيح فوري يجعل التقدم ملموشا في كل حصة. أعجبني تنوّع الأنشطة بين الحوار، الاستماع، والكتابة، إضافةً إلى واجبات قصيرة تبني عادة يومية، لذلك خرجت بأدوات عملية وخطة متابعة تحافظ على النتائج وتدفعني للاستمرار.",
+  },
+  {
+    type: "video" as const,
+    name: "مازن صيداوي",
+    role: "مبرمج",
+    quote: "ورشة مركّزة ومفيدة؛ في ساعات قليلة حسّنت نطقي وزادت ثقتي بالتحدّث",
+    description:
+      "الأسلوب كان عمليّا مع أمثلة وتمارين قصيرة وواضحة. كنت محتاج أتكلم إنجليزي مع فريق عمل دولي. الورشة أعطتني الأساس الصح والثقة إني أشارك في الاجتماعات وأعبر عن أفكاري بوضوح.",
+    blobColor: "#1a3528",
+  },
+  {
+    type: "video" as const,
+    name: "سليم مغري",
+    role: "محاسب",
+    quote: "تجربة تعليمية استثنائية غيّرت نظرتي للغة الإنجليزية",
+    description:
+      "دائماً كنت أعتقد إن تعلم الإنجليزي يحتاج سنوات. بعد الورشة اكتشفت إن المشكلة كانت في الطريقة مو في المادة. الأسلوب المنظم والتدريبات العملية أحدثت فرقاً حقيقياً في مستواي.",
+    blobColor: "#3a5c8a",
+  },
+];
+---
+
+<section class="w-full bg-[#121717] py-14 rounded-3xl" dir="rtl">
+  <!-- Heading -->
+  <div class="lg:px-16 md:px-12 px-6 mb-10 text-center">
+    <p class="text-amber-400 text-5xl font-extrabold mb-3">+1000</p>
+    <h2
+      class="text-white lg:text-[40px] md:text-4xl text-3xl font-bold leading-snug"
+    >
+      مشترك واكثر حقق طموحه خلال هذي الدورة
+    </h2>
+    <p class="text-gray-400 text-lg mt-4">
+      ابغا اقدم لك نتايج واضحة.. مو بس دروس
+    </p>
+    <div class="mt-7 flex justify-center" dir="ltr">
+      <button
+        class="border border-white/30 text-white px-7 py-3 rounded-lg text-base font-medium hover:border-white/70 transition-colors duration-200 flex items-center gap-2"
+      >
+        <span>←</span>
+        <span>شوف موسوعة خريجين الدورة</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Slider wrapper -->
+  <div class="relative overflow-hidden">
+    <!-- Track -->
+    <div
+      id="feedback2-track"
+      class="flex gap-5 px-4 will-change-transform"
+      style="transition: transform 0.45s cubic-bezier(0.4,0,0.2,1);"
+    >
+      {testimonials.map((t) => <TestimonialCard2 {...t} />)}
+    </div>
+
+    <div class="px-5">
+      <CarouselControls
+        id="feedback2"
+        numberOfItems={testimonials.length}
+        buttonBg="bg-[#2a3535]"
+        buttonHover="hover:bg-amber-400 hover:text-black"
+        activeDot="bg-amber-400"
+        inactiveDot="bg-[#2a3535]"
+      />
+    </div>
+  </div>
+</section>
+
+<script>
+  const track = document.getElementById("feedback2-track") as HTMLElement;
+  const dotsContainer = document.getElementById(
+    "feedback2-dots",
+  ) as HTMLElement;
+  const prevBtn = document.getElementById(
+    "feedback2-prev",
+  ) as HTMLButtonElement;
+  const nextBtn = document.getElementById(
+    "feedback2-next",
+  ) as HTMLButtonElement;
+  const cards = document.querySelectorAll<HTMLElement>(".feedback2-card");
+
+  let current = 0;
+  const gap = 20; // gap-5 = 20px
+
+  function getStepWidth(): number {
+    if (!cards[0]) return 0;
+    return cards[0].offsetWidth + gap;
+  }
+
+  function getVisibleCount(): number {
+    const stepWidth = getStepWidth();
+    if (!stepWidth) return 1;
+    const containerWidth = (track.parentElement as HTMLElement).offsetWidth;
+    return Math.max(1, Math.floor((containerWidth + gap) / stepWidth));
+  }
+
+  function maxIndex(): number {
+    return Math.max(0, cards.length - getVisibleCount());
+  }
+
+  function updateDots() {
+    const total = maxIndex() + 1;
+    const allDots = dotsContainer.querySelectorAll<HTMLButtonElement>(".dot");
+    allDots.forEach((d, i) => {
+      d.style.display = i < total ? "" : "none";
+    });
+  }
+
+  function getMaxTranslation(): number {
+    if (!cards[0]) return 0;
+    const containerWidth = (track.parentElement as HTMLElement).offsetWidth;
+    const style = window.getComputedStyle(track);
+    const trackPadding =
+      parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
+    const totalWidth =
+      cards.length * cards[0].offsetWidth +
+      (cards.length - 1) * gap +
+      trackPadding;
+    return Math.max(0, totalWidth - containerWidth);
+  }
+
+  function goTo(index: number) {
+    current = Math.max(0, Math.min(index, maxIndex()));
+    const translation = Math.min(current * getStepWidth(), getMaxTranslation());
+    track.style.transform = `translateX(${translation}px)`;
+    const allDots = dotsContainer.querySelectorAll<HTMLButtonElement>(".dot");
+    allDots.forEach((d, i) => {
+      const active = i === current;
+      d.classList.toggle("bg-amber-400", active);
+      d.classList.toggle("bg-[#2a3535]", !active);
+    });
+  }
+
+  prevBtn.addEventListener("click", () => goTo(current - 1));
+  nextBtn.addEventListener("click", () => goTo(current + 1));
+
+  dotsContainer
+    .querySelectorAll<HTMLButtonElement>(".dot")
+    .forEach((d) =>
+      d.addEventListener("click", () => goTo(Number(d.dataset.dot))),
+    );
+
+  window.addEventListener("resize", () => {
+    updateDots();
+    goTo(current);
+  });
+
+  updateDots();
+  goTo(0);
+</script>

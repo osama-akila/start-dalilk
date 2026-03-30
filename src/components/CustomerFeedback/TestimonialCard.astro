@@ -1,0 +1,48 @@
+---
+type props = {
+  name: string;
+  course: string;
+  quote: string;
+  description: string;
+};
+
+const { name, course, quote, description } = Astro.props;
+---
+
+<div
+  class="feedback-card grid row-span-full grid-rows-subgrid rounded-2xl overflow-hidden"
+>
+  <div
+    class="bg-amber-400 text-black text-sm font-bold px-4 py-3 leading-relaxed text-right rounded-2xl"
+  >
+    {quote}
+  </div>
+
+  <div
+    class="relative bg-[#4d803b] rounded-2xl aspect-video flex items-center justify-center cursor-pointer group"
+  >
+    <button
+      aria-label="تشغيل الفيديو"
+      class="w-14 h-14 rounded-full bg-white/90 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-200"
+    >
+      <svg
+        class="w-6 h-6 text-black translate-x-0.5"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+      >
+        <polygon points="5,3 19,12 5,21"></polygon>
+      </svg>
+    </button>
+  </div>
+
+  <div
+    class="flex flex-col justify-between gap-4 rounded-b-2xl overflow-hidden bg-linear-to-b from-[#252a2a] to-[#3f3d25] p-4 -mt-9 pt-7"
+  >
+    <p class="text-gray-300 text-sm leading-relaxed text-right">
+      {description}
+    </p>
+    <p class="text-white text-sm font-semibold text-right pb-2 pr-2">
+      {name} - {course}
+    </p>
+  </div>
+</div>

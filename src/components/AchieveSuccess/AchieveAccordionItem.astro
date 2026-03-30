@@ -1,0 +1,89 @@
+---
+type Props = {
+  title: string;
+  content: string[];
+  open: boolean;
+};
+
+const { title, content, open } = Astro.props;
+---
+
+<div
+  class="achieve-accordion-item rounded-2xl overflow-hidden"
+  data-open={open ? "true" : "false"}
+>
+  <button
+    class="achieve-accordion-trigger w-full flex flex-row items-center px-5 py-4 gap-4 text-right"
+    aria-expanded={open ? "true" : "false"}
+  >
+    <span class="flex-1 text-lg font-bold">{title}</span>
+    <span class="shrink-0 w-6 h-6 flex items-center justify-center">
+      <svg
+        class="achieve-accordion-chevron"
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M6 9L12 15L18 9"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"></path>
+      </svg>
+    </span>
+  </button>
+
+  <div class="achieve-accordion-panel">
+    <div
+      class="achieve-accordion-panel-inner px-5 pb-5 flex flex-col gap-3 text-sm leading-relaxed text-gray-700"
+    >
+      {content.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+  </div>
+</div>
+
+<style>
+  .achieve-accordion-item {
+    background-color: white;
+    border: 2px solid transparent;
+    transition: border-color 0.3s ease;
+  }
+
+  .achieve-accordion-chevron {
+    transition: transform 0.3s ease;
+  }
+
+  .achieve-accordion-item[data-open="true"] .achieve-accordion-chevron {
+    transform: rotate(180deg);
+  }
+
+  .achieve-accordion-panel {
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.4s ease;
+  }
+
+  .achieve-accordion-item[data-open="true"] .achieve-accordion-panel {
+    max-height: 800px;
+  }
+</style>
+
+<script>
+  document.querySelectorAll(".achieve-accordion-trigger").forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      const item = trigger.closest(".achieve-accordion-item")!;
+      const isOpen = trigger.getAttribute("aria-expanded") === "true";
+
+      if (isOpen) {
+        trigger.setAttribute("aria-expanded", "false");
+        item.setAttribute("data-open", "false");
+      } else {
+        trigger.setAttribute("aria-expanded", "true");
+        item.setAttribute("data-open", "true");
+      }
+    });
+  });
+</script>

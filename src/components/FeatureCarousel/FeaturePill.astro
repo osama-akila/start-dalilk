@@ -1,0 +1,15 @@
+---
+type Props = {
+  icon: string;
+  label: string;
+};
+
+const { icon, label } = Astro.props;
+---
+
+<div
+  class="shrink-0 flex items-center gap-2 border-2 border-black/70 rounded-full px-4 py-2 text-sm font-semibold text-black whitespace-nowrap"
+>
+  <span>{icon}</span>
+  <span>{label}</span>
+</div>

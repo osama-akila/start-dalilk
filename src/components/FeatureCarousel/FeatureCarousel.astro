@@ -1,0 +1,176 @@
+---
+import FeatureCard from "./FeatureCard.astro";
+import CarouselControls from "../shared/CarouselControls.astro";
+import FeaturePill from "./FeaturePill.astro";
+
+const pills = [
+  { icon: "🚩", label: "تأسيس اللغة من الصفر" },
+  { icon: "✨", label: "تطوير المهارات الاربعة" },
+  { icon: "👍", label: "تقييم من الخبراء باللغة" },
+  { icon: "🔄", label: "ممارسة بشكل عملي" },
+  { icon: "📱", label: "تواصل مستمر طول فترة اشتراكك" },
+];
+
+const features = [
+  {
+    title: "القواعد الاساسية",
+    description:
+      "احتدرب بشكل عملي على قواعد الجرامر اللي اخترتها عشان تقدر تتعود عليها وبعدين تنساها ودا معناه انه اختكتك تمارس الجرامر مو تحفظ الجرامر",
+    bgColor: "bg-[#3a5c8a]",
+  },
+  {
+    title: "الكلمات التفاعلية",
+    description:
+      "في الدورة جمعت لك اهم الكلمات الاساسية صممتها ليك بأقوى التقنيات اللي تساعدك في تحويل الكلمات من الذاكرة قصيرة المدى للذاكرة طويلة المدى تثبيت الكلمات اللي احتخلي مخك يتسائل وتتعلم الكلمات بشكل عملي للاستخدام مو تحفظها بالطرق التقليدية مو تنساها",
+    bgColor: "bg-[#4d803b]",
+  },
+  {
+    title: "مارس مع الذكاء الاصطناعي شكسبير",
+    description:
+      "المدرب شكسبير AI هيكون معالك ٢٤ ساعة كمدرب خاص بيك. تقدر تختار الموضوع اللي حاب تكتب عنه وفي البداية راح يكتب لك جمل مساعدة تتعلم منها وتاخد افكار منها ومن بس كذا كامل تقدر تتكلم معاه في اي وقت ما حيطفش منك فراح يديك فيدباك مفصل تتعلم منه وتكرر وراه الين ما بس تجيبها صح",
+    bgColor: "bg-[#7a4a8a]",
+  },
+  {
+    title: "جلسات تقييم مع خبراء اللغة",
+    description:
+      "مو بس تتعلم لوحدك، راح يكون معاك خبراء يقيمون مستواك ويعطونك فيدباك حقيقي عشان تعرف وين انت وين المفروض تكون وكيف توصل لهدفك بأسرع وقت",
+    bgColor: "bg-[#8a4a3b]",
+  },
+  {
+    title: "القواعد الاساسية",
+    description:
+      "احتدرب بشكل عملي على قواعد الجرامر اللي اخترتها عشان تقدر تتعود عليها وبعدين تنساها ودا معناه انه اختكتك تمارس الجرامر مو تحفظ الجرامر",
+    bgColor: "bg-[#3a5c8a]",
+  },
+  {
+    title: "الكلمات التفاعلية",
+    description:
+      "في الدورة جمعت لك اهم الكلمات الاساسية صممتها ليك بأقوى التقنيات اللي تساعدك في تحويل الكلمات من الذاكرة قصيرة المدى للذاكرة طويلة المدى تثبيت الكلمات اللي احتخلي مخك يتسائل وتتعلم الكلمات بشكل عملي للاستخدام مو تحفظها بالطرق التقليدية مو تنساها",
+    bgColor: "bg-[#4d803b]",
+  },
+];
+---
+
+<section class="w-full bg-[#ffcc00] py-11 rounded-3xl" dir="rtl">
+  <div class="lg:px-16 md:px-12 px-6 mb-8 text-right">
+    <h2
+      class="text-black lg:text-[40px] md:text-4xl text-3xl font-bold leading-snug mb-2"
+    >
+      دورة تغنيك عن عشرات الدورات
+    </h2>
+    <p class="text-black/70 text-lg font-medium">خدماتك في الدورة</p>
+  </div>
+
+  <div class="lg:px-16 md:px-12 px-4">
+    <div
+      class="flex flex-row gap-3 overflow-x-auto mb-8 pb-1"
+      style="scrollbar-width: none;"
+    >
+      {pills.map((pill) => <FeaturePill icon={pill.icon} label={pill.label} />)}
+    </div>
+
+    <div class="relative overflow-hidden">
+      <div
+        id="feature-track"
+        class="grid gap-5 will-change-transform grid-flow-col auto-cols-[285px] grid-rows-[auto_1fr]"
+        style="transition: transform 0.45s cubic-bezier(0.4,0,0.2,1);"
+      >
+        {
+          features.map((f) => (
+            <FeatureCard
+              title={f.title}
+              description={f.description}
+              bgColor={f.bgColor}
+            />
+          ))
+        }
+      </div>
+      <CarouselControls
+        id="feature"
+        numberOfItems={features.length}
+        buttonBg="bg-black"
+        buttonHover="hover:bg-gray-800"
+        activeDot="bg-black"
+        inactiveDot="bg-black/30"
+      />
+    </div>
+  </div>
+</section>
+
+<script>
+  const track = document.getElementById("feature-track") as HTMLElement;
+  const dotsContainer = document.getElementById("feature-dots") as HTMLElement;
+  const prevBtn = document.getElementById("feature-prev") as HTMLButtonElement;
+  const nextBtn = document.getElementById("feature-next") as HTMLButtonElement;
+  const cards = document.querySelectorAll<HTMLElement>(".feature-card");
+
+  let current = 0;
+  const gap = 20;
+
+  function getStepWidth() {
+    return cards[0] ? cards[0].offsetWidth + gap : 0;
+  }
+
+  function getVisibleCount() {
+    const stepWidth = getStepWidth();
+    if (!stepWidth) return 1;
+    return Math.max(
+      1,
+      Math.floor(
+        ((track.parentElement as HTMLElement).offsetWidth + gap) / stepWidth,
+      ),
+    );
+  }
+
+  function maxIndex() {
+    return Math.max(0, cards.length - getVisibleCount());
+  }
+
+  function getMaxTranslation() {
+    if (!cards[0]) return 0;
+    const containerWidth = (track.parentElement as HTMLElement).offsetWidth;
+    const style = window.getComputedStyle(track);
+    const trackPadding =
+      parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
+    const totalWidth =
+      cards.length * cards[0].offsetWidth +
+      (cards.length - 1) * gap +
+      trackPadding;
+    return Math.max(0, totalWidth - containerWidth);
+  }
+
+  function goTo(index: number) {
+    current = Math.max(0, Math.min(index, maxIndex()));
+    track.style.transform = `translateX(${Math.min(current * getStepWidth(), getMaxTranslation())}px)`;
+    dotsContainer
+      .querySelectorAll<HTMLButtonElement>(".dot")
+      .forEach((d, i) => {
+        d.classList.toggle("bg-black", i === current);
+        d.classList.toggle("bg-black/30", i !== current);
+      });
+  }
+
+  function updateDots() {
+    const total = maxIndex() + 1;
+    dotsContainer
+      .querySelectorAll<HTMLButtonElement>(".dot")
+      .forEach((d, i) => {
+        d.style.display = i < total ? "" : "none";
+      });
+  }
+
+  prevBtn.addEventListener("click", () => goTo(current - 1));
+  nextBtn.addEventListener("click", () => goTo(current + 1));
+  dotsContainer
+    .querySelectorAll<HTMLButtonElement>(".dot")
+    .forEach((d) =>
+      d.addEventListener("click", () => goTo(Number(d.dataset.dot))),
+    );
+  window.addEventListener("resize", () => {
+    updateDots();
+    goTo(current);
+  });
+
+  updateDots();
+  goTo(0);
+</script>

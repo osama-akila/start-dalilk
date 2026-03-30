@@ -1,0 +1,41 @@
+---
+import FeatureIcon from "./FeatureIcon.astro";
+
+interface props {
+  text: string;
+  icon: string;
+  price: string;
+}
+
+const { text, icon, price } = Astro.props;
+---
+
+<li class="flex items-center justify-between gap-3">
+  <div class="flex items-center gap-4">
+    <FeatureIcon icon={icon} />
+
+    <span class="text-sm md:text-base text-gray-800 font-medium text-right">
+      {text}
+    </span>
+  </div>
+
+  <div class="shrink-0 text-left">
+    <span class="text-sm font-bold text-gray-500">
+      قيمة {price} ﷼
+    </span>
+  </div>
+</li>
+
+<!-- {/* Text */}
+  <div class="flex items-center gap-2 flex-1 justify-end">
+    <span class="text-sm md:text-base text-gray-800 font-medium text-right">
+      {text}
+    </span>
+    
+  </div>
+  {/* Price */}
+  <div class="shrink-0 text-left">
+    <span class="text-sm font-bold text-gray-500">
+      قيمة {price} ﷼
+    </span>
+  </div> -->

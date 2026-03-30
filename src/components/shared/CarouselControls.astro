@@ -1,0 +1,61 @@
+---
+type Props = {
+  id: string;
+  numberOfItems: number;
+  buttonBg: string;
+  buttonHover: string;
+  activeDot: string;
+  inactiveDot: string;
+};
+
+const { id, numberOfItems, buttonBg, buttonHover, activeDot, inactiveDot } =
+  Astro.props;
+---
+
+<div class="w-full flex items-center justify-between mt-8">
+  <button
+    id={`${id}-prev`}
+    aria-label="السابق"
+    class={`w-10 h-10 rounded-full ${buttonBg} text-white flex items-center justify-center ${buttonHover} transition-colors z-10`}
+  >
+    <svg
+      class="w-5 h-5"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.5"
+      viewBox="0 0 24 24"
+    >
+      <polyline points="9,18 15,12 9,6"></polyline>
+    </svg>
+  </button>
+
+  <div id={`${id}-dots`} class="flex justify-center items-center gap-2">
+    {
+      new Array(numberOfItems)
+        .fill(0)
+        .map((_, i) => (
+          <button
+            data-dot={i}
+            aria-label={`الانتقال إلى ${i + 1}`}
+            class={`dot w-2.5 h-2.5 rounded-full transition-colors ${i === 0 ? activeDot : inactiveDot}`}
+          />
+        ))
+    }
+  </div>
+
+  <button
+    id={`${id}-next`}
+    aria-label="التالي"
+    class={`w-10 h-10 rounded-full ${buttonBg} text-white flex items-center justify-center ${buttonHover} transition-colors z-10`}
+  >
+    <svg
+      class="w-5 h-5"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.5"
+      viewBox="0 0 24 24"
+    >
+      <polyline points="15,18 9,12 15,6"></polyline>
+    </svg>
+  </button>
+</div>

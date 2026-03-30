@@ -1,0 +1,31 @@
+---
+interface Props {
+  value: string;
+  label: string;
+  backgroundColor: string;
+  textColor: string;
+  bordered?: boolean;
+  gradient?: string;
+}
+
+const {
+  value,
+  label,
+  backgroundColor,
+  textColor,
+  bordered = false,
+  gradient,
+} = Astro.props;
+
+const bgStyle = gradient
+  ? `background: ${gradient};`
+  : `background-color: ${backgroundColor};`;
+---
+
+<div
+  class={`rounded-2xl p-6 flex flex-col items-center justify-center gap-3 text-center${bordered ? " border-2 border-black" : ""}`}
+  style={`${bgStyle} color: ${textColor};`}
+>
+  <span class="text-4xl lg:text-5xl font-bold leading-none">{value}</span>
+  <p class="text-sm leading-relaxed">{label}</p>
+</div>

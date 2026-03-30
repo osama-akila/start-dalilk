@@ -1,0 +1,186 @@
+---
+import CarouselControls from "../shared/CarouselControls.astro";
+import GraduateStoryCard from "./GraduateStoryCard.astro";
+
+const stories = [
+  {
+    headline:
+      "خلود من مستوى 0 لا تقدر تكون جملة واحباط ويأس انها ما حتوص للحمدلله الدورة FET في اختبار المحادثة بالجامعة وتجتاز اختبار ب B1",
+    blobColor: "bg-[#3d6e55]",
+  },
+  {
+    headline:
+      "معاذ اللغة كانت عائق في تخصصه وقدر بالدورة يتطور ويمارس كل المهارات الاربعة بسهولة وثقة بعد اسابيع قليلة فقط",
+    blobColor: "bg-[#3a5c8a]",
+  },
+  {
+    headline:
+      "عبدالرحمن من المستوى صفر في كل المهارات اتطور الين اختبر PTE وحقق الدرجة اللي يبغاها وتخلص من حاجز اللغة",
+    blobColor: "bg-[#7a4a8a]",
+  },
+  {
+    headline:
+      "فهد كان يعاني من الخوف والتردد في التحدث وبعد الدورة صار يتكلم بثقة مع الناس بالانجليزي في اي موقف",
+    blobColor: "bg-[#8a4a3b]",
+  },
+  {
+    headline:
+      "نورة بدأت من الصفر وبعد الدورة صارت تتحدث بطلاقة وتجاوزت كل العوائق اللي كانت تمنعها من التقدم في مسيرتها",
+    blobColor: "bg-[#4d6e3d]",
+  },
+  {
+    headline:
+      "سارة كانت تحلم بالتحدث بالانجليزي وبعد الدورة قدرت تتواصل مع اجانب بثقة وتحقق هدفها في وقت قياسي",
+    blobColor: "bg-[#5a3d6e]",
+  },
+];
+---
+
+<section class="w-full py-14" dir="rtl">
+  <!-- Header -->
+  <div class="lg:px-16 md:px-12 px-6 mb-10">
+    <div
+      class="flex flex-col gap-6 md:grid md:grid-cols-2 md:gap-10 md:items-start"
+    >
+      <!-- Right col (first in RTL): title -->
+      <div class="text-right">
+        <h2 class="text-black text-5xl lg:text-6xl font-bold leading-tight">
+          قصص الخريجين
+        </h2>
+        <a
+          href="#"
+          class="flex items-center gap-2 border border-[#1a3528] w-fit text-[#1a3528] rounded-lg px-5 py-3 mt-6 text-sm font-semibold hover:bg-[#1a3528] hover:text-white transition-colors"
+        >
+          <span>شوف موسوعة خريجين الدورة</span>
+          <svg
+            class="w-4 h-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M19 12H5M5 12L12 19M5 12L12 5"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"></path>
+          </svg>
+        </a>
+      </div>
+
+      <!-- Left col (second in RTL): description + CTA -->
+      <div class="flex flex-col gap-6 items-start text-right">
+        <p class="text-black/70 text-base leading-relaxed">
+          بدأ كل طالب من الصفر — مع شعور بعدم الثقة وخوف من الأخطاء وحلم بالتحدث
+          باللغة الإنجليزية بطلاقة. اليوم يشاركون قصصهم عن كيف تمكنوا خلال
+          أسابيع قليلة من تخطي حاجز اللغة، والبدء في التواصل بثقة، وتغيير مسار
+          حياتهم المهنية. هذه النتائج الحقيقية هي أفضل دليل على نجاح المنهجية.
+          اكتشف كيف ساعدت الدورة الآخرين — وتخيل كيف يمكن أن تكون نتاجك أنت.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Carousel -->
+  <div class="relative overflow-hidden">
+    <div
+      id="graduate-track"
+      class="grid gap-5 px-4.5 will-change-transform grid-flow-col auto-cols-[285px]"
+      style="transition: transform 0.45s cubic-bezier(0.4,0,0.2,1);"
+    >
+      {
+        stories.map((s) => (
+          <GraduateStoryCard headline={s.headline} blobColor={s.blobColor} />
+        ))
+      }
+    </div>
+
+    <div class="px-6">
+      <CarouselControls
+        id="graduate"
+        numberOfItems={stories.length}
+        buttonBg="bg-[#1a3528]"
+        buttonHover="hover:bg-[#2d5a40]"
+        activeDot="bg-[#1a3528]"
+        inactiveDot="bg-[#1a3528]/30"
+      />
+    </div>
+  </div>
+</section>
+
+<script>
+  const track = document.getElementById("graduate-track") as HTMLElement;
+  const dotsContainer = document.getElementById("graduate-dots") as HTMLElement;
+  const prevBtn = document.getElementById("graduate-prev") as HTMLButtonElement;
+  const nextBtn = document.getElementById("graduate-next") as HTMLButtonElement;
+  const cards = document.querySelectorAll<HTMLElement>(".graduate-story-card");
+
+  let current = 0;
+  const gap = 20;
+
+  function getStepWidth(): number {
+    if (!cards[0]) return 0;
+    return cards[0].offsetWidth + gap;
+  }
+
+  function getVisibleCount(): number {
+    const stepWidth = getStepWidth();
+    if (!stepWidth) return 1;
+    const containerWidth = (track.parentElement as HTMLElement).offsetWidth;
+    return Math.max(1, Math.floor((containerWidth + gap) / stepWidth));
+  }
+
+  function maxIndex(): number {
+    return Math.max(0, cards.length - getVisibleCount());
+  }
+
+  function updateDots() {
+    const total = maxIndex() + 1;
+    const allDots = dotsContainer.querySelectorAll<HTMLButtonElement>(".dot");
+    allDots.forEach((d, i) => {
+      d.style.display = i < total ? "" : "none";
+    });
+  }
+
+  function getMaxTranslation(): number {
+    if (!cards[0]) return 0;
+    const containerWidth = (track.parentElement as HTMLElement).offsetWidth;
+    const style = window.getComputedStyle(track);
+    const trackPadding =
+      parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
+    const totalWidth =
+      cards.length * cards[0].offsetWidth +
+      (cards.length - 1) * gap +
+      trackPadding;
+    return Math.max(0, totalWidth - containerWidth);
+  }
+
+  function goTo(index: number) {
+    current = Math.max(0, Math.min(index, maxIndex()));
+    const translation = Math.min(current * getStepWidth(), getMaxTranslation());
+    track.style.transform = `translateX(${translation}px)`;
+    const allDots = dotsContainer.querySelectorAll<HTMLButtonElement>(".dot");
+    allDots.forEach((d, i) => {
+      const active = i === current;
+      d.classList.toggle("bg-[#1a3528]", active);
+      d.classList.toggle("bg-[#1a3528]/30", !active);
+    });
+  }
+
+  prevBtn.addEventListener("click", () => goTo(current - 1));
+  nextBtn.addEventListener("click", () => goTo(current + 1));
+
+  dotsContainer
+    .querySelectorAll<HTMLButtonElement>(".dot")
+    .forEach((d) =>
+      d.addEventListener("click", () => goTo(Number(d.dataset.dot))),
+    );
+
+  window.addEventListener("resize", () => {
+    updateDots();
+    goTo(current);
+  });
+
+  updateDots();
+  goTo(0);
+</script>

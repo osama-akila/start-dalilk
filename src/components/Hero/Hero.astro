@@ -1,0 +1,45 @@
+---
+import Counter from "./Counter.astro";
+import JoinWaitingListButton from "../shared/JoinWaitingListButton.astro";
+import WatchVideoButton from "./WatchVideoButton.astro";
+---
+
+<div
+  class="relative w-full h-130 rounded-3xl bg-cover bg-center overflow-hidden"
+  style="background-image: url('/hero-image.jpeg');"
+>
+  <div
+    class="absolute inset-0 ml-auto lg:w-1/2 md:w-2/3 sm:w-3/4 w-full hero-blur"
+    style="-webkit-mask-image: linear-gradient(to right, transparent, black 40%); mask-image: linear-gradient(to right, transparent, black 40%);"
+  >
+  </div>
+  <div
+    class="relative z-10 text-white flex flex-col justify-end items-end max-sm:p-5 p-10 h-full ml-auto lg:gap-12 gap-8 lg:max-w-1/2 md:max-w-2/3 sm:max-w-3/4 max-w-full"
+  >
+    <h1 class="lg:text-7xl md:text-6xl text-5xl">الدورة التأسيسة للانجلش</h1>
+    <p>لاحظ فرق واضح في مستواك في ٣٠ يوم والا تقدر تسترجع مبلغك بالكامل</p>
+    <div class="flex sm:flex-row flex-col gap-2 w-full justify-end">
+      <WatchVideoButton />
+      <JoinWaitingListButton
+        className="border-0 text-black bg-amber-400 max-sm:grow w-auto"
+      />
+    </div>
+  </div>
+</div>
+<div
+  class="w-full bg-[#dbebe9] rounded-b-3xl relative -top-5 -z-1 lg:pt-15 lg:py-10 lg:px-20 pt-10 p-5 flex max-lg:flex-col-reverse justify-between items-center gap-5"
+>
+  <Counter days="20" hours="14" minutes="50" seconds="36" />
+  <p class="text-[#08756d] text-2xl sm:text-3xl font-bold text-center">
+    باقي على نهاية عرض الدفعة الحادية عشر ل ٢٠٢٥
+  </p>
+</div>
+
+<style>
+  @media (min-width: 640px) {
+    .hero-blur {
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+  }
+</style>

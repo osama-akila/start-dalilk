@@ -1,0 +1,50 @@
+---
+import { Image } from "astro:assets";
+
+type Props = {
+  title: string;
+  description: string;
+  backgroundColor: string;
+  blobColor: string;
+  image: string;
+  bordered?: boolean;
+  lightText?: boolean;
+};
+
+const {
+  title,
+  description,
+  backgroundColor,
+  blobColor,
+  image,
+  bordered = false,
+  lightText = false,
+} = Astro.props;
+---
+
+<div
+  class:list={[
+    "rounded-3xl p-6 flex flex-col items-center gap-4 flex-1",
+    bordered && "border-2 border-black",
+  ]}
+  style={`background-color: ${backgroundColor};`}
+>
+  <div class="w-full h-40 flex items-center justify-center">
+    <Image src={image} alt={title} width={150} height={160} class="h-full" />
+  </div>
+
+  <h3
+    class:list={["text-2xl font-bold", lightText ? "text-white" : "text-black"]}
+  >
+    {title}
+  </h3>
+
+  <p
+    class:list={[
+      "text-center text-sm leading-relaxed",
+      lightText ? "text-white/90" : "text-gray-700",
+    ]}
+  >
+    {description}
+  </p>
+</div>

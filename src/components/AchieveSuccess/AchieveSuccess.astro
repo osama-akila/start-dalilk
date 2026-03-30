@@ -1,0 +1,114 @@
+---
+import AchieveAccordionItem from "./AchieveAccordionItem.astro";
+import ContentCard from "./ContentCard.astro";
+import ResultCard from "./ResultCard.astro";
+
+const accordionItems = [
+  {
+    title: "الكلمات الأساسية التفاعلية",
+    content: [
+      "الدورة مقسمة لمستويات حسب مستواك، وكل مستوى يشمل وحدات مركّزة على مواضيع واقعية وأهم الكلمات اللازمة لها.",
+      "تتعلّم فقط أهم الكلمات الأساسية المطلوبة فعلاً في الحياة اليومية (قراءة، كتابة، محادثة، استماع) وتحفظها بطريقة تفاعلية مع مراجعة دورية تضمن ثباتها في ذاكرتك.",
+      "ثم تنتقل لتدريب الجمل والعبارات العملية، وتتعلم كيف تستخدمها في مواقف محددة مثل الطلب في المطعم، كل ذلك بشكل تطبيقي وتفاعلي لتكون جاهزاً لاستعمال اللغة مباشرة.",
+    ],
+    open: true,
+  },
+  {
+    title: "قواعد أساسية",
+    content: [
+      "تتعلم القواعد الأساسية اللي تحتاجها فعلاً في حياتك اليومية، بدون تعقيدات أو استثناءات ما الها لزمة. المهم تفهم هيكل الجملة وتقدر تبني أفكارك بشكل صحيح وطبيعي، والباقي يجي مع الممارسة.",
+    ],
+    open: false,
+  },
+  {
+    title: "ممارسة مدعومة",
+    content: [
+      "نظام ممارسة يومية متكامل يدعمك في كل خطوة، بتمارين مصممة حسب مستواك تتطور معك تدريجياً. كل تمرين قصير وفعّال يساعدك تحوّل اللغة من معلومة في دماغك إلى عادة في حياتك.",
+    ],
+    open: false,
+  },
+];
+
+const contentCards = [
+  {
+    title: "المشكلة",
+    description:
+      "المشكلة الرئيسية في تعلم اللغة هي الانتظام. كيف تستطيع أن تلتزم بالدراسة كل يوم حق عندما لا يكون لديك مزاج أو وقت؟",
+    backgroundColor: "#ffffff",
+    blobColor: "#E5E7EB",
+    image: "/man-thinking.png",
+    bordered: true,
+    lightText: false,
+  },
+  {
+    title: "الحل",
+    description:
+      "دورتنا مصممة بحيث تصبح الدراسة جزءاً من روتينك اليومي. أنت تختار وتيرة الدروس بنفسك، والنظام يساعدك على الوصول للنتيجة بدون ضغط أو إرهاق.",
+    backgroundColor: "#7C3AED",
+    blobColor: "#8338ec",
+    image: "/man-taxi.png",
+    bordered: false,
+    lightText: true,
+  },
+  {
+    title: "المنهجية",
+    description:
+      "يعتمد المنهج على أسلوب شخصي واستخدام نظام Active Focus. الكورس يركز على التطبيق العملي، القواعد الأساسية والكلمات الفعالة — كل ما تحتاجه للحديث بثقة.",
+    backgroundColor: "#C5DFE0",
+    blobColor: "#d7e9e7",
+    image: "/man-laptop.png",
+    bordered: false,
+    lightText: false,
+  },
+];
+---
+
+<section
+  class="w-full lg:my-25 md:my-18 sm:my-12 my-8 lg:px-16 md:px-12 px-4"
+  dir="rtl"
+>
+  <div class="flex lg:flex-row flex-col gap-4 items-start">
+    <!-- Right column (first in RTL = visually right): yellow accordion + result card -->
+    <div class="flex flex-col gap-4 lg:w-1/2 w-full">
+      <div
+        class="rounded-3xl p-6 flex flex-col gap-3"
+        style="background-color: #FBBF24;"
+      >
+        <h2
+          class="lg:text-4xl md:text-3xl text-2xl font-bold text-black mb-2 text-right"
+        >
+          تركيبة النجاح الفعّالة لديك
+        </h2>
+
+        {
+          accordionItems.map((item) => (
+            <AchieveAccordionItem
+              title={item.title}
+              content={item.content}
+              open={item.open}
+            />
+          ))
+        }
+      </div>
+
+      <ResultCard />
+    </div>
+
+    <!-- Left column (second in RTL = visually left): three stacked cards -->
+    <div class="flex flex-col gap-4 lg:w-1/2 w-full">
+      {
+        contentCards.map((card) => (
+          <ContentCard
+            title={card.title}
+            description={card.description}
+            backgroundColor={card.backgroundColor}
+            blobColor={card.blobColor}
+            image={card.image}
+            bordered={card.bordered}
+            lightText={card.lightText}
+          />
+        ))
+      }
+    </div>
+  </div>
+</section>

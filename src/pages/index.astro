@@ -1,17 +1,43 @@
 ---
-
+import AboutCourseInstructor from "../components/AboutCourseInstructor/AboutCourseInstructor.astro";
+import CustomerFeedback from "../components/CustomerFeedback/CustomerFeedback.astro";
+import Hero from "../components/Hero/Hero.astro";
+import ProblemSection from "../components/ProblemSection/ProblemSection.astro";
+import Layout from "../layouts/Layout.astro";
+import CourseDescription from "../components/CourseDescription/CourseDescription.astro";
+import FeaturesSection from "../components/FeaturesSection/FeaturesSection.astro";
+import AchieveSuccess from "../components/AchieveSuccess/AchieveSuccess.astro";
+import FeatureCarousel from "../components/FeatureCarousel/FeatureCarousel.astro";
+import GraduateStories from "../components/GraduateStories/GraduateStories.astro";
+import CustomerFeedback2 from "../components/CustomerFeedback2/CustomerFeedback2.astro";
+import ScenarioSection from "../components/ScenarioSection/ScenarioSection.astro";
+import PriceDetailsSection from "../components/PriceDetailsSection/PriceDetailsSection.astro";
+import AchievementSection from "../components/AchievementSection/AchievementSection.astro";
+import FAQ from "../components/FAQ/FAQ.astro";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout>
+  <main>
+    <div class="lg:px-16 md:px-12 px-2">
+      <Hero />
+      <ProblemSection />
+      <AboutCourseInstructor />
+      <CourseDescription />
+    </div>
+    <CustomerFeedback />
+    <FeaturesSection />
+    <AchieveSuccess />
+    <FeatureCarousel />
+    <GraduateStories />
+    <AchieveSuccess />
+    <CustomerFeedback2 />
+
+    <div class="lg:px-16 md:px-12 px-2">
+      <ScenarioSection />
+    </div>
+
+    <PriceDetailsSection />
+    <AchievementSection />
+    <FAQ />
+  </main>
+</Layout>
